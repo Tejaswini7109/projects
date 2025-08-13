@@ -7,8 +7,8 @@
     <body>
             <input type="text" class="input-box" value="0" readonly>
             <div class="container-grid">
-                <div class="item op" onclick="appendval('AC')">AC</div>
-                <div class="item op" onclick="appendval('DEL')">DEL</div>
+                <div class="item op" onclick="allClear()">AC</div>
+                <div class="item op" onclick="del()">DEL</div>
                 <div class="item op" onclick="appendval('%')">%</div>
                 <div class="item op" onclick="appendval('/')">/</div>
                 <div class="item" onclick="appendval(7)">7</div>
@@ -26,7 +26,7 @@
                 <div class="item">00</div>
                 <div class="item" onclick="appendval(0)">0</div>
                 <div class="item" onclick="appendval('.')">.</div>
-                <div class="item op" id="equal" onclick="appendval('=')">=</div>
+                <div class="item op" id="equal" onclick="asses()">=</div>
             </div>
         </div>
         <script src="calc.js"></script>

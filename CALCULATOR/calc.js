@@ -1,35 +1,36 @@
-function appendval(op){
-    let res=document.querySelector(".input-box");
-    if (op=='='){
-        res.value=eval(res.value);
-    }
-    
-    else if (res.value=='0')
+const res=document.querySelector(".input-box");
+function appendval(op)
+{   
+    if(res.value=='0')
     {
       res.value=op;
-      res.style.fontSize = "100px";
     }
-    else if(op=='AC'){
+    else
+    {
+      res.value+=op;
+    }
+    res.classList.add('input-alter');  
+}
+function allClear()
+{
       res.value='0';
-      res.style.fontSize = "200px";
-    }
-    else if(op=='DEL')
-    { 
-      if (res.value.length==1)
+      res.classList.remove('input-alter');
+}
+function del()
+{
+   if (res.value.length==1)
       {
         res.value='0';
-        res.style.fontSize = "200px";
+        res.classList.remove('input-alter');
       }
       else
       {
       res.value=res.value.slice(0,res.value.length-1);
-      res.style.fontSize = "100px";
+      res.classList.add('input-alter');
       }
-    }
-    else
-    {  
-       res.value+=op;
-       res.style.fontSize = "100px";
-    }
-  }
-    
+}
+function asses()
+{  
+  res.value=eval(res.value);
+  res.classList.add('input-alter');
+}
